@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice of B17 | Society Management System</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --ink: #0a1f3f;
+      --muted: #687385;
+      --line: #d8e0ec;
+      --soft: #edf2f8;
+      --brand: #061f49;
+      --brand2: #0d376e;
+      --gold: #c8912d;
+      --ok: #24784f;
+      --warn: #b97816;
+      --danger: #b64040;
+      --blue: #275b9d;
+      --radius: 8px;
+      --shadow: 0 18px 44px rgba(6, 31, 73, 0.12);
+      --max: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(circle at 8% 0%, rgba(200,145,45,.14), transparent 30%),
+        linear-gradient(180deg, #fff 0%, var(--bg) 38%, #edf2f8 100%);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    button, .button {
+      min-height: 40px;
+      border: 0;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button.secondary, .button.secondary {
+      color: var(--brand);
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+
+    button.gold { background: linear-gradient(135deg, var(--gold), #a66c18); }
+    button.danger { background: var(--danger); }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      padding: 10px 11px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(200,145,45,.16);
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 800;
+    }
+
+    header {
+      color: #fff;
+      background: linear-gradient(90deg, rgba(3,21,49,.98), rgba(8,42,86,.94)), var(--brand);
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .topbar {
+      width: min(var(--max), calc(100% - 28px));
+      margin: 0 auto;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border: 5px solid var(--gold);
+      box-shadow: inset 0 0 0 5px var(--brand), 0 10px 28px rgba(0,0,0,.24);
+      color: var(--brand);
+      text-align: center;
+      font-weight: 900;
+      line-height: .9;
+      font-size: .9rem;
+      flex: 0 0 auto;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 3vw, 1.8rem);
+    }
+
+    .brand p {
+      margin: 3px 0;
+      color: #dbe5f2;
+      font-size: .88rem;
+    }
+
+    .brand span {
+      color: #ffe3a4;
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .stats {
+      width: min(530px, 100%);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(82px, 1fr));
+      gap: 8px;
+    }
+
+    .stat {
+      border: 1px solid rgba(247,228,183,.26);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.08);
+      padding: 8px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.18rem;
+    }
+
+    .stat span {
+      color: #dbe5f2;
+      font-size: .76rem;
+    }
+
+    main {
+      width: min(var(--max), calc(100% - 28px));
+      margin: 18px auto 42px;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: 1.1fr repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .process-card {
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.94);
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(6,31,73,.07);
+    }
+
+    .process-card.primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      border-color: rgba(247,228,183,.34);
+    }
+
+    .process-card strong { display: block; font-size: .94rem; }
+    .process-card span { display: block; margin-top: 4px; color: var(--muted); font-size: .8rem; }
+    .process-card.primary span { color: #ffe3a4; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      color: var(--brand);
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .tab.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      border-color: var(--brand);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(300px, .9fr) minmax(360px, 1.1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      background: linear-gradient(180deg, #fff, #f8fafc);
+      border-bottom: 1px solid var(--line);
+      box-shadow: inset 0 3px 0 rgba(200,145,45,.9);
+    }
+
+    .panel-header h2, .panel-header h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .panel-header p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .panel-body { padding: 16px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    .actions, .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notice {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(36,120,79,.25);
+      background: #eef9f2;
+      color: #214f34;
+    }
+
+    .notice.show { display: block; }
+
+    .muted {
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfcff;
+      margin-bottom: 12px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--radius);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand), var(--gold));
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .profile h3 { margin: 0; }
+
+    .ticket-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ticket-card {
+      display: grid;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 12px;
+    }
+
+    .ticket-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ticket-top h3 {
+      margin: 0;
+      font-size: .98rem;
+    }
+
+    .badge {
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: var(--soft);
+      color: var(--ink);
+      font-size: .76rem;
+      font-weight: 900;
+    }
+
+    .badge.submitted { color: var(--blue); background: #edf4ff; }
+    .badge.process { color: var(--warn); background: #fff4df; }
+    .badge.pending { color: var(--danger); background: #ffeded; }
+    .badge.completed { color: var(--ok); background: #eaf8ef; }
+
+    .lane {
+      min-height: 280px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfcff;
+      overflow: hidden;
+    }
+
+    .lane h3 {
+      margin: 0;
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .94rem;
+    }
+
+    .lane-body {
+      display: grid;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .mini-form {
+      display: grid;
+      gap: 8px;
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .report-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 14px;
+    }
+
+    .report-card strong {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(1.35rem, 4vw, 2rem);
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      font-size: .9rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      background: #fbfcff;
+      font-size: .78rem;
+      text-transform: uppercase;
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 26px 12px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    @media (max-width: 940px) {
+      .topbar, .grid, .columns, .process {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .stats, .report-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      main { width: min(100% - 18px, var(--max)); margin-top: 12px; }
+      .logo { width: 58px; height: 58px; font-size: .68rem; border-width: 4px; box-shadow: inset 0 0 0 4px var(--brand), 0 10px 24px rgba(0,0,0,.2); }
+      .form-grid, .stats, .report-grid { grid-template-columns: 1fr; }
+      .panel-header, .ticket-top { display: grid; }
+      button, .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">VOICE<br>B17</div>
+        <div>
+          <h1>Voice of B17 Islamabad</h1>
+          <p>Society resident registration, issue request, admin assignment and team processing</p>
+          <span>Your Voice | Our Mission | Better B17</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="statResidents">0</strong><span>Residents</span></div>
+        <div class="stat"><strong id="statTickets">0</strong><span>Requests</span></div>
+        <div class="stat"><strong id="statProcess">0</strong><span>In Process</span></div>
+        <div class="stat"><strong id="statDone">0</strong><span>Completed</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="process">
+      <div class="process-card primary">
+        <strong>Society Management System</strong>
+        <span>Register, request, assign, resolve and report</span>
+      </div>
+      <div class="process-card"><strong>1. Resident</strong><span>Name, CNIC and email registration</span></div>
+      <div class="process-card"><strong>2. Portal</strong><span>Resident profile is created</span></div>
+      <div class="process-card"><strong>3. Request</strong><span>Issue goes to admin panel</span></div>
+      <div class="process-card"><strong>4. Status</strong><span>Submitted, in process, pending, completed</span></div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-view="residentView">Resident Portal</button>
+      <button class="tab" data-view="adminView">Admin Panel</button>
+      <button class="tab" data-view="teamView">Team Desk</button>
+      <button class="tab" data-view="reportView">Reports</button>
+    </nav>
+
+    <section class="view active" id="residentView">
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Resident Registration / Login</h2>
+              <p>Resident registers by name, CNIC and email. CNIC opens the portal.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <form id="residentForm" class="form-grid">
+              <label>Resident Name
+                <input name="name" placeholder="e.g. Ahmed Khan" required>
+              </label>
+              <label>CNIC / ID Card
+                <input name="cnic" placeholder="e.g. 35202-1234567-1" required>
+              </label>
+              <label>Email Address
+                <input name="email" type="email" placeholder="resident@example.com" required>
+              </label>
+              <label>Phone Number
+                <input name="phone" placeholder="0300-1234567">
+              </label>
+              <label>Sector / Block
+                <select name="block" required>
+                  <option value="">Select block</option>
+                  <option>Block A</option>
+                  <option>Block B</option>
+                  <option>Block C</option>
+                  <option>Block D</option>
+                  <option>Multi Gardens</option>
+                  <option>Faisal Marg</option>
+                </select>
+              </label>
+              <label>House / Street / Plot
+                <input name="address" placeholder="e.g. House 18, Street 14" required>
+              </label>
+              <div class="full actions">
+                <button type="submit">Register / Open Portal</button>
+                <button type="button" class="secondary" id="loginOnly">Login by CNIC</button>
+                <button type="button" class="secondary" id="loadDemo">Load Demo Data</button>
+              </div>
+            </form>
+            <div class="notice" id="notice"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>My Request Portal</h2>
+              <p>Submit issue and receive a ticket number.</p>
+            </div>
+            <button type="button" class="secondary" id="logoutResident">Logout</button>
+          </div>
+          <div class="panel-body" id="portalArea"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="adminView">
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Registered Residents</h2>
+              <p>Admin can see all resident records.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="report-grid">
+              <div class="report-card"><span class="muted">Residents</span><strong id="adminResidents">0</strong></div>
+              <div class="report-card"><span class="muted">Submitted</span><strong id="adminSubmitted">0</strong></div>
+              <div class="report-card"><span class="muted">Pending</span><strong id="adminPending">0</strong></div>
+              <div class="report-card"><span class="muted">Completed</span><strong id="adminCompleted">0</strong></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Name</th><th>CNIC</th><th>Email</th><th>Address</th><th>Requests</th></tr>
+                </thead>
+                <tbody id="residentRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Request Assignment</h2>
+              <p>Assign resident issues to the relevant team and send email drafts.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="ticket-list" id="adminTickets"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="teamView">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Team Desk</h2>
+            <p>Team starts work, keeps request pending, or marks it completed.</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="columns">
+            <div class="lane">
+              <h3>Assigned <span id="assignedCount">0</span></h3>
+              <div class="lane-body" id="assignedLane"></div>
+            </div>
+            <div class="lane">
+              <h3>In Process <span id="processCount">0</span></h3>
+              <div class="lane-body" id="processLane"></div>
+            </div>
+            <div class="lane">
+              <h3>Pending <span id="pendingCount">0</span></h3>
+              <div class="lane-body" id="pendingLane"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="reportView">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Management Reports</h2>
+            <p>Requests, completed work and pending/open items.</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="report-grid">
+            <div class="report-card"><span class="muted">Total Requests</span><strong id="reportTotal">0</strong></div>
+            <div class="report-card"><span class="muted">Completed</span><strong id="reportCompleted">0</strong></div>
+            <div class="report-card"><span class="muted">Pending / Open</span><strong id="reportOpen">0</strong></div>
+            <div class="report-card"><span class="muted">Residents</span><strong id="reportResidents">0</strong></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Ticket</th><th>Resident</th><th>Issue</th><th>Team</th><th>Status</th><th>Created</th><th>Updated</th></tr>
+              </thead>
+              <tbody id="reportRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const residentKey = "voiceB17Residents";
+    const ticketKey = "voiceB17SocietyTickets";
+    const sessionKey = "voiceB17CurrentResident";
+    const adminEmail = "admin@voiceofb17.com";
+    const teams = ["Electrical Team", "Plumbing Team", "Housekeeping Team", "Security Team", "Lift Team", "Civil Works"];
+    const teamEmails = {
+      "Electrical Team": "electrical@voiceofb17.com",
+      "Plumbing Team": "plumbing@voiceofb17.com",
+      "Housekeeping Team": "housekeeping@voiceofb17.com",
+      "Security Team": "security@voiceofb17.com",
+      "Lift Team": "lift@voiceofb17.com",
+      "Civil Works": "civilworks@voiceofb17.com"
+    };
+
+    let residents = JSON.parse(localStorage.getItem(residentKey) || "[]");
+    let tickets = JSON.parse(localStorage.getItem(ticketKey) || "[]");
+    let currentResidentId = localStorage.getItem(sessionKey) || "";
+
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+
+    function save() {
+      localStorage.setItem(residentKey, JSON.stringify(residents));
+      localStorage.setItem(ticketKey, JSON.stringify(tickets));
+      localStorage.setItem(sessionKey, currentResidentId || "");
+    }
+
+    function normalizeCnic(cnic) {
+      return String(cnic || "").replace(/[^\d]/g, "");
+    }
+
+    function findResident(id) {
+      return residents.find((resident) => resident.id === id);
+    }
+
+    function findByCnic(cnic) {
+      const normalized = normalizeCnic(cnic);
+      return residents.find((resident) => normalizeCnic(resident.cnic) === normalized);
+    }
+
+    function initials(name) {
+      return String(name || "R").split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
+    }
+
+    function makeResidentId() {
+      return `RES-${String(residents.length + 1).padStart(4, "0")}`;
+    }
+
+    function makeTicketId() {
+      const stamp = new Date().toISOString().slice(2, 10).replaceAll("-", "");
+      return `B17-${stamp}-${String(tickets.length + 1).padStart(4, "0")}`;
+    }
+
+    function formatDate(value) {
+      if (!value) return "-";
+      return new Intl.DateTimeFormat("en", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(new Date(value));
+    }
+
+    function mailto(to, subject, body) {
+      return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function statusClass(status) {
+      return String(status).toLowerCase().replaceAll(" ", "-").replace("in-process", "process");
+    }
+
+    function residentEmailBody(ticket, resident) {
+      return `Dear ${resident?.name || "Resident"},\n\nYour Voice of B17 request has been updated.\n\nTicket: ${ticket.id}\nIssue: ${ticket.category}\nStatus: ${ticket.status}\nTeam: ${ticket.team || "Not assigned"}\nRemarks: ${ticket.remarks || "-"}\n\nVoice of B17 Islamabad`;
+    }
+
+    function adminEmailBody(ticket, resident) {
+      return `New request received.\n\nTicket: ${ticket.id}\nResident: ${resident.name}\nCNIC: ${resident.cnic}\nEmail: ${resident.email}\nAddress: ${resident.block}, ${resident.address}\nIssue: ${ticket.category}\nPriority: ${ticket.priority}\nDetails: ${ticket.details}`;
+    }
+
+    function teamEmailBody(ticket, resident) {
+      return `New request assigned by Voice of B17 Islamabad.\n\nTicket: ${ticket.id}\nResident: ${resident?.name || "-"}\nCNIC: ${resident?.cnic || "-"}\nEmail: ${resident?.email || "-"}\nAddress: ${resident?.block || "-"}, ${resident?.address || "-"}\nIssue: ${ticket.category}\nPriority: ${ticket.priority}\nDetails: ${ticket.details}\n\nPlease process this request and update status.`;
+    }
+
+    function badge(ticket) {
+      return `
+        <div class="badge-row">
+          <span class="badge ${statusClass(ticket.status)}">${ticket.status}</span>
+          <span class="badge">${ticket.priority}</span>
+        </div>
+      `;
+    }
+
+    function requestCard(ticket, mode) {
+      const resident = findResident(ticket.residentId) || {};
+      let actions = "";
+
+      if (mode === "resident") {
+        actions = `<a class="button secondary" href="${mailto(resident.email, `Ticket ${ticket.id} Status`, residentEmailBody(ticket, resident))}">Email Copy</a>`;
+      }
+
+      if (mode === "admin") {
+        if (ticket.status === "Submitted") {
+          actions = `
+            <div class="mini-form">
+              <select id="assign-${ticket.id}">
+                ${teams.map((team) => `<option>${team}</option>`).join("")}
+              </select>
+              <button type="button" onclick="assignTicket('${ticket.id}')">Assign Team</button>
+            </div>
+          `;
+        } else {
+          actions = `
+            <a class="button" href="${mailto(teamEmails[ticket.team], `Assigned Request ${ticket.id}`, teamEmailBody(ticket, resident))}">Email Team</a>
+            <a class="button secondary" href="${mailto(resident.email, `Ticket ${ticket.id} Update`, residentEmailBody(ticket, resident))}">Email Resident</a>
+          `;
+        }
+      }
+
+      if (mode === "team") {
+        actions = `
+          <div class="mini-form">
+            <textarea id="remarks-${ticket.id}" placeholder="Work update / completion remarks">${ticket.remarks || ""}</textarea>
+            <div class="actions">
+              ${ticket.status === "Assigned" ? `<button type="button" onclick="updateTicket('${ticket.id}', 'In Process')">Start Work</button>` : ""}
+              <button type="button" class="gold" onclick="updateTicket('${ticket.id}', 'Pending')">Keep Pending</button>
+              <button type="button" onclick="updateTicket('${ticket.id}', 'Completed')">Mark Completed</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="ticket-card">
+          <div class="ticket-top">
+            <div>
+              <h3>${ticket.id} - ${ticket.category}</h3>
+              <div class="muted">${resident.name || "Resident"} | ${resident.email || "-"} | ${resident.block || "-"}, ${resident.address || "-"}</div>
+            </div>
+            ${badge(ticket)}
+          </div>
+          <div>${ticket.details}</div>
+          <div class="muted">Team: ${ticket.team || "Not assigned yet"}</div>
+          <div class="muted">Remarks: ${ticket.remarks || "-"}</div>
+          <div class="muted">Created: ${formatDate(ticket.createdAt)} | Updated: ${formatDate(ticket.updatedAt)}</div>
+          <div class="actions">${actions}</div>
+        </article>
+      `;
+    }
+
+    function showNotice(html) {
+      $("#notice").classList.add("show");
+      $("#notice").innerHTML = html;
+    }
+
+    function renderPortal() {
+      const resident = findResident(currentResidentId);
+      if (!resident) {
+        $("#portalArea").innerHTML = `<div class="empty">Register or login with CNIC to open your resident portal.</div>`;
+        return;
+      }
+
+      const ownTickets = tickets.filter((ticket) => ticket.residentId === resident.id);
+      $("#portalArea").innerHTML = `
+        <div class="profile">
+          <div class="avatar">${initials(resident.name)}</div>
+          <div>
+            <h3>${resident.name}</h3>
+            <div class="muted">Resident ID: ${resident.id} | CNIC: ${resident.cnic}</div>
+            <div class="muted">${resident.email} | ${resident.block} | ${resident.address}</div>
+          </div>
+        </div>
+
+        <form id="requestForm" class="form-grid">
+          <label>Issue Category
+            <select name="category" required>
+              <option value="">Select issue</option>
+              <option>Electrical</option>
+              <option>Plumbing</option>
+              <option>Housekeeping</option>
+              <option>Security</option>
+              <option>Road / Street Light</option>
+              <option>Water Supply</option>
+              <option>Lift</option>
+              <option>Parking</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Priority
+            <select name="priority">
+              <option>Normal</option>
+              <option>High</option>
+              <option>Urgent</option>
+            </select>
+          </label>
+          <label class="full">Issue Details
+            <textarea name="details" placeholder="Write issue, location and details" required></textarea>
+          </label>
+          <div class="full actions">
+            <button type="submit">Send Request</button>
+          </div>
+        </form>
+
+        <div style="height:14px"></div>
+        <h3>My Requests</h3>
+        <div class="ticket-list">${ownTickets.length ? ownTickets.map((ticket) => requestCard(ticket, "resident")).join("") : `<div class="empty">No requests submitted yet.</div>`}</div>
+      `;
+      $("#requestForm").addEventListener("submit", submitRequest);
+    }
+
+    function renderAdmin() {
+      const submitted = tickets.filter((ticket) => ticket.status === "Submitted").length;
+      const pending = tickets.filter((ticket) => ticket.status === "Pending").length;
+      const completed = tickets.filter((ticket) => ticket.status === "Completed").length;
+      $("#adminResidents").textContent = residents.length;
+      $("#adminSubmitted").textContent = submitted;
+      $("#adminPending").textContent = pending;
+      $("#adminCompleted").textContent = completed;
+
+      $("#residentRows").innerHTML = residents.length ? residents.map((resident) => {
+        const count = tickets.filter((ticket) => ticket.residentId === resident.id).length;
+        return `
+          <tr>
+            <td>${resident.name}<br><span class="muted">${resident.id}</span></td>
+            <td>${resident.cnic}</td>
+            <td><a href="mailto:${resident.email}">${resident.email}</a></td>
+            <td>${resident.block}<br><span class="muted">${resident.address}</span></td>
+            <td>${count}</td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="5" class="empty">No residents registered yet.</td></tr>`;
+
+      const sorted = [...tickets].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      $("#adminTickets").innerHTML = sorted.length ? sorted.map((ticket) => requestCard(ticket, "admin")).join("") : `<div class="empty">No requests received yet.</div>`;
+    }
+
+    function renderTeam() {
+      const assigned = tickets.filter((ticket) => ticket.status === "Assigned");
+      const inProcess = tickets.filter((ticket) => ticket.status === "In Process");
+      const pending = tickets.filter((ticket) => ticket.status === "Pending");
+      $("#assignedCount").textContent = assigned.length;
+      $("#processCount").textContent = inProcess.length;
+      $("#pendingCount").textContent = pending.length;
+      $("#assignedLane").innerHTML = assigned.length ? assigned.map((ticket) => requestCard(ticket, "team")).join("") : `<div class="empty">No assigned requests.</div>`;
+      $("#processLane").innerHTML = inProcess.length ? inProcess.map((ticket) => requestCard(ticket, "team")).join("") : `<div class="empty">No requests in process.</div>`;
+      $("#pendingLane").innerHTML = pending.length ? pending.map((ticket) => requestCard(ticket, "team")).join("") : `<div class="empty">No pending requests.</div>`;
+    }
+
+    function renderReports() {
+      const completed = tickets.filter((ticket) => ticket.status === "Completed").length;
+      $("#reportTotal").textContent = tickets.length;
+      $("#reportCompleted").textContent = completed;
+      $("#reportOpen").textContent = tickets.length - completed;
+      $("#reportResidents").textContent = residents.length;
+      $("#reportRows").innerHTML = tickets.length ? tickets.map((ticket) => {
+        const resident = findResident(ticket.residentId) || {};
+        return `
+          <tr>
+            <td>${ticket.id}</td>
+            <td>${resident.name || "-"}<br><span class="muted">${resident.address || "-"}</span></td>
+            <td>${ticket.category}<br><span class="muted">${ticket.details}</span></td>
+            <td>${ticket.team || "-"}</td>
+            <td>${ticket.status}</td>
+            <td>${formatDate(ticket.createdAt)}</td>
+            <td>${formatDate(ticket.updatedAt)}</td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="7" class="empty">No requests yet.</td></tr>`;
+    }
+
+    function renderStats() {
+      $("#statResidents").textContent = residents.length;
+      $("#statTickets").textContent = tickets.length;
+      $("#statProcess").textContent = tickets.filter((ticket) => ticket.status === "In Process").length;
+      $("#statDone").textContent = tickets.filter((ticket) => ticket.status === "Completed").length;
+    }
+
+    function render() {
+      renderStats();
+      renderPortal();
+      renderAdmin();
+      renderTeam();
+      renderReports();
+      save();
+    }
+
+    function submitRequest(event) {
+      event.preventDefault();
+      const resident = findResident(currentResidentId);
+      if (!resident) return;
+      const data = new FormData(event.currentTarget);
+      const ticket = {
+        id: makeTicketId(),
+        residentId: resident.id,
+        category: data.get("category"),
+        priority: data.get("priority"),
+        details: data.get("details").trim(),
+        status: "Submitted",
+        team: "",
+        remarks: "Request received. Admin will assign team shortly.",
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      tickets.unshift(ticket);
+      showNotice(`<strong>${ticket.id}</strong> request received. <a href="${mailto(adminEmail, `New Request ${ticket.id}`, adminEmailBody(ticket, resident))}">Email admin</a> | <a href="${mailto(resident.email, `Request Received ${ticket.id}`, residentEmailBody(ticket, resident))}">Email resident copy</a>`);
+      render();
+    }
+
+    window.assignTicket = function assignTicket(id) {
+      const ticket = tickets.find((item) => item.id === id);
+      if (!ticket) return;
+      ticket.team = $(`#assign-${id}`).value;
+      ticket.status = "Assigned";
+      ticket.remarks = "Request assigned to team. Work will start soon.";
+      ticket.updatedAt = new Date().toISOString();
+      render();
+    };
+
+    window.updateTicket = function updateTicket(id, status) {
+      const ticket = tickets.find((item) => item.id === id);
+      if (!ticket) return;
+      const remarksBox = $(`#remarks-${id}`);
+      ticket.status = status;
+      ticket.remarks = remarksBox?.value.trim() || (status === "Completed" ? "Work completed." : "Team update recorded.");
+      ticket.updatedAt = new Date().toISOString();
+      render();
+    };
+
+    $("#residentForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      let resident = findByCnic(data.get("cnic"));
+
+      if (!resident) {
+        resident = {
+          id: makeResidentId(),
+          name: data.get("name").trim(),
+          cnic: data.get("cnic").trim(),
+          email: data.get("email").trim(),
+          phone: data.get("phone").trim(),
+          block: data.get("block"),
+          address: data.get("address").trim(),
+          createdAt: new Date().toISOString()
+        };
+        residents.unshift(resident);
+      } else {
+        resident.name = data.get("name").trim() || resident.name;
+        resident.email = data.get("email").trim() || resident.email;
+        resident.phone = data.get("phone").trim() || resident.phone;
+        resident.block = data.get("block") || resident.block;
+        resident.address = data.get("address").trim() || resident.address;
+      }
+
+      currentResidentId = resident.id;
+      showNotice(`${resident.name} portal opened. Resident ID: <strong>${resident.id}</strong>`);
+      render();
+    });
+
+    $("#loginOnly").addEventListener("click", () => {
+      const resident = findByCnic($("#residentForm [name='cnic']").value);
+      if (!resident) {
+        showNotice("No resident found with this CNIC. Please complete registration first.");
+        return;
+      }
+      currentResidentId = resident.id;
+      showNotice(`${resident.name} portal opened.`);
+      render();
+    });
+
+    $("#logoutResident").addEventListener("click", () => {
+      currentResidentId = "";
+      $("#notice").classList.remove("show");
+      render();
+    });
+
+    $("#loadDemo").addEventListener("click", () => {
+      const now = Date.now();
+      residents = [
+        { id: "RES-0001", name: "Ali Raza", cnic: "35202-1234567-1", email: "ali@example.com", phone: "0300-1234567", block: "Block B", address: "House 18, Street 14", createdAt: new Date(now - 5 * 24 * 36e5).toISOString() },
+        { id: "RES-0002", name: "Sara Malik", cnic: "61101-7654321-2", email: "sara@example.com", phone: "0321-1111111", block: "Multi Gardens", address: "Plot 42, Street 9", createdAt: new Date(now - 3 * 24 * 36e5).toISOString() }
+      ];
+      tickets = [
+        { id: "B17-260601-0001", residentId: "RES-0001", category: "Water Supply", priority: "High", details: "Water pressure is very low since morning.", status: "Submitted", team: "", remarks: "Request received. Admin will assign team shortly.", createdAt: new Date(now - 2 * 36e5).toISOString(), updatedAt: new Date(now - 2 * 36e5).toISOString() },
+        { id: "B17-260601-0002", residentId: "RES-0002", category: "Electrical", priority: "Urgent", details: "Street light outside house is not working.", status: "In Process", team: "Electrical Team", remarks: "Team is checking wiring.", createdAt: new Date(now - 12 * 36e5).toISOString(), updatedAt: new Date(now - 3 * 36e5).toISOString() }
+      ];
+      currentResidentId = "RES-0001";
+      showNotice("Demo data loaded.");
+      render();
+    });
+
+    $$("[data-view]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        $$(".tab").forEach((item) => item.classList.remove("active"));
+        $$(".view").forEach((item) => item.classList.remove("active"));
+        tab.classList.add("active");
+        $(`#${tab.dataset.view}`).classList.add("active");
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
